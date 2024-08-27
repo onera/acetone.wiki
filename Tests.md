@@ -24,7 +24,7 @@ The tests are all following the following steps:
 Both representations are supposed to be strictly identicals.
 
 
-The test are implemented using a custome `unittest` TestCase defining the comaprison functions.
+The test are implemented using a custome `unittest` TestCase defining the comparison functions.
 
 Cf [unittest documentation](https://docs.python.org/3/library/unittest.html) to run the test in a terminal.
 
@@ -38,12 +38,12 @@ The tests are all following the following steps:
 - Computing **ACETONE**'s inference value
 - Comparing both values
 
-To take into account the digital uncertainty, a margin is use for the comaprison:
+To take into account the digital uncertainty, a margin is use for the comparison:
   - $\approx 1e-06$ for `float32`
   - $\approx 1e-10$ for `float64`
 
 
 
-The test are implemented using a custome `unittest` TestCase defining the comaprison functions.
+The test are implemented using a custome `unittest` TestCase defining the comparison functions.
 
 Cf [unittest documentation](https://docs.python.org/3/library/unittest.html) to run the test in a terminal.
