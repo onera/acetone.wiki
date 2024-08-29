@@ -38,6 +38,8 @@ The output is computed element wise:
 
 With $t()$ a coordinate transformation function.
 
+The layer focusing on manipulating the last two dimensions of the input tensor, for the rest of the documentation, the first two are going to be ignored, and the 4D tensors will be assimilated to 2D tensors.
+
 # Coordinate transformation modes
 
 The $x$ axis (the dimension just after the channels) is used for descriptions. Let be :
