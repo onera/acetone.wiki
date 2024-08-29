@@ -12,4 +12,4 @@ However, the first dimension is always supposed to be a *Batch* dimension, not u
 
 Let *T* be a 4D tensor of size $(N,C,W,H)$.
 
-For $z<C$, $x<H$ and $y<W$, $T(z,x,y)$ is the element $T[0,z,x,y]$.
+For $z \< C$, $x \< H$ and $y \< W$, $T(z,x,y)$ is the element $T[0,z,x,y]$.
