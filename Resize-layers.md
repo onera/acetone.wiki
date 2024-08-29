@@ -9,13 +9,6 @@ The resize layers change the size of the input tensor be performing an interpola
     - `sizes` (list[int]): list integers representing the output tensor's dimensions
 - (optional) `roi` (list[float]): 1D tensor given as [start1, ..., startN, end1, ..., endN] (used in one case specified later). Those values are normalized in tensor T's coordinates. 
 
-**Outputs:**
-- `Y` tensor of size $(N,C_Y,H_Y,W_Y)$
-
-If `scales` is an input, $(N,C_Y,H_Y,W_Y) = (N . scales[0],C_T . scales[1],H_T . scales[2],W_T.scales[3])$
-
-Otherwise, `sizes` must be in the inputs, then $(N,C_Y,H_Y,W_Y) = (sizes[0],sizes[1],sizes[2],sizes[3])$
-
 **Attributs:**
 
 - `antialias` (int) (default is `0`): is set to one, use an antialiasing filter when downsampling with `linear` or `cubic` mode (not implemented yet)
@@ -28,6 +21,14 @@ $x_{original}$ is not possible (negative value, or higher than the maximal), thi
 - `keep_aspect_ratio_policy` (string) (default is `stretch`): Used when the input is `sizes`, this attribut describe if one wants to keep the ratio of the input tensor (not implemented yet)
 - `mode` (string) (default is `nearest`): interpolation mode to use (see **Interpolation functions** section)
 - `nearest_mode` (string) (default is `round_prefer_floor`): rounding mode to use in mode `nearest` (see **Nearest** sub-section)
+
+
+**Outputs:**
+- `Y` tensor of size $(N,C_Y,H_Y,W_Y)$
+
+If `scales` is an input, $(N,C_Y,H_Y,W_Y) = (N . scales[0],C_T . scales[1],H_T . scales[2],W_T.scales[3])$
+
+Otherwise, `sizes` must be in the inputs, then $(N,C_Y,H_Y,W_Y) = (sizes[0],sizes[1],sizes[2],sizes[3])$
 
 **Output's values computing:**
 The output is computed element wise:
