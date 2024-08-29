@@ -248,7 +248,7 @@ $ {\bf g} (x_{original}, y_{original}) = p(y_{original}, b_{-1}, b_0, b_1, b_2)$
 
 ### Boundary cases
 
-For some values of x_{original} (resp. y_{original}), $floor(x_{original) - 1$, $floor(x_{original) + 1$ or $floor(x_{original) + 2$ (resp. $floor(y_{original) - 1$) can be outside of the accepted range of $[0, H_T]$ (resp. $[0, W_T]$). When this case append, the value is clipped to fit in the range.
+For some values of x_{original} (resp. y_{original}), $floor(x_{original}) - 1$, $floor(x_{original}) + 1$ or $floor(x_{original}) + 2$ (resp. $floor(y_{original}) - 1$, $floor(y_{original}) + 1$ or $floor(y_{original}) + 2$) can be outside of the accepted range of $[0, H_T]$ (resp. $[0, W_T]$). When this case append, the value is clipped to fit in the range.
 
 **Example:**
 
