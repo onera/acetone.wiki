@@ -17,6 +17,7 @@ The Transpose layer performs the transposition of the input tensor according to 
 
 **Output's values computing:**
 
-Three loops go through all the elements of the input and place them into a temporary tensor, whose values are then stored in the output.
+- indice $indice_Y=(z_Y,x_Y, y_Y)$ of the output tensor
+- Find the coordinate in the input tensor : $(z_T,x_T,y_T) = (indice_Y[perm[1]],indice_Y[perm[2]],indice_Y[perm[3]])$
+- Take the corresponding value: $Y(z_Y,x_Y, y_Y) = T(z_T,x_T,y_T)$
 
-The permutation is done in the first loop, by the choice of the indices at which the elements are taken to be placed in the temporary tensor.
