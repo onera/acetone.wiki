@@ -172,11 +172,11 @@ $$n(x_{original}) = ceil(floor(2\*3.50)/2) = ceil(7/2) = 4$$
 
 ## Linear
 
-This interpolation mode do the linear interpolation of the 4 closest point of $(x_{original},y_{original})$ to find the output value.
+This interpolation mode do the linear interpolation of the 2 (1D) or 4 (2D) closest points of $(x_{original},y_{original})$ to find the output value.
 
 **Function g**:
 
-*The function described here is the bi-linear interpolation function. Is the input is 1D, the linear interpolation function used is similar to one the presented below, with* $f_{10} = f_{11} = 0$``
+*The function described here is the bi-linear interpolation function. Is the input is 1D, the linear interpolation function used is similar to one the presented below, with* $f_{10} = f_{11} = 0$
 
 *To simplify the writing, we note in this section* $(x,y)=(x_{original},y_{original})$
 
@@ -198,5 +198,62 @@ $${\bf g} (x,y) = \frac{f_{00}.(x1 - x).(y1 - y) + f_{01}.(x1 - x).(y - y0) + f_
 
 ## Cubic
 
-This interpolation mode do the cubic interpolation of the 16 closest point of $(x_{original},y_{original})$ to find the output value.
+This interpolation mode do the cubic interpolation of the 4 (1D) or 16 (2D) closest points of $(x_{original},y_{original})$ to find the output value.
 
+### Function in 1D
+
+*In this section, the input tensor T is supposed to be 1D*
+
+*To simplify the writing, we note in this section* $x0=floor(x_{original})$ *and a=cubic_coeff_a*
+
+Let be:
+
+$f_{-1} = T(x0-1)$
+
+$f_{0} = T(x0)$
+
+$f_{1} = T(x0+1)$
+
+$f_{2} = T(x0+2)$
+
+$s = x_{original} - x0$
+
+$u_{1} = a.s^3 - 2a.s^2 + a.s$
+
+$u_0 = (a + 2).s^3 - (a + 3).s^2 + 1$
+
+$u_{-1} = -(a + 2).s^3 + (2a + 3).s^2 - s.s$
+
+$u_{-2} = -a.s^3 + a.s^2$
+
+Then:
+
+$$ {\bf g} (x_{original}) = f_{-1}.u_1 + f_0.u_0 + f_1.u_{-1} + f_2.u_{-2}$$
+
+### Function in 2D
+
+*In this section, the input tensor T is supposed to be 2D*
+
+*To simplify the writing, we note in this section* $(x0,y0)=(floor(x_{original}),floor(y_{original}))$ *and p the 1D cubic interpolation function that takes as input the point at which to perform the interpolation, along with the four points f_{−1}​, f_0​, f_1​, and f_2​.*
+
+Let be:
+
+$\forall (i,j) \in (-1,0,1,2),\ f_{i,j} = T(x0+i,y0+j)$
+
+$\forall j \in (-1,0,1,2),\ b_j = p(x_{original},f_{-1,j},f_{0,j},f_{1,j},f_{2,j})$
+
+Then:
+
+$ {\bf g} (x_{original}, y_{original}) = p(y_{original}, b_{-1}, b_0, b_1, b_2)$
+
+### Boundary cases
+
+For some values of x_{original} (resp. y_{original}), $floor(x_{original) - 1$, $floor(x_{original) + 1$ or $floor(x_{original) + 2$ (resp. $floor(y_{original) - 1$) can be outside of the accepted range of $[0, H_T]$ (resp. $[0, W_T]$). When this case append, the value is clipped to fit in the range.
+
+**Example:**
+
+Let be $x_{original}=0$
+
+Then $floor(x_{original})-1=-1$, which is outside the scope
+
+The value is thus clipped befor usage: $f_{-1} = T(0)$
