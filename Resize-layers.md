@@ -31,6 +31,7 @@ If `scales` is an input, $(N,C_Y,H_Y,W_Y) = (N . scales[0],C_T . scales[1],H_T .
 Otherwise, `sizes` must be in the inputs, then $(N,C_Y,H_Y,W_Y) = (sizes[0],sizes[1],sizes[2],sizes[3])$
 
 **Output's values computing:**
+
 The output is computed element wise:
 
 - indices $(x_{resized},y_{resized})$ of the output tensor
