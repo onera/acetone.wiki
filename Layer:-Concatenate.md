@@ -29,6 +29,6 @@ If $axis=3$, $W_Y = \sum_{i} W_{T,i}$ and $\forall i,\ H_Y = H_{T,i}\ \ C_Y=C_{T
 
 Let's assume that `axis` is 1.
 
-- indice $indice_Y=(z_Y,x_Y, y_Y)$ of the output tensor
+- indice $(z_Y,x_Y, y_Y)$ of the output tensor
 - Find the corresponding input tensor using $T_i$ : $i\ tq\ \sum_{n=0}^i C_{T,n} \< z_Y \<\sum_{n=0}^{i+1} C_{T,n}$
 - Take the corresponding value: $Y(z_Y,x_Y, y_Y) = T_i(z_T,x_T,y_T)$
