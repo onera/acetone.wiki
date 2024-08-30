@@ -1,15 +1,15 @@
-The resize layers change the size of the input tensor be performing an interpolation of input's elements to find the output's elements.
+Resize layers change the size of the input tensor be performing an interpolation of input's elements to find the output's elements.
 
 # How the layer works 
 
-**Inputs:**
+### Inputs:
 - `T` tensor of size $(N,C_T,H_T,W_T)$
 - List indicating the output size. Either:
     - `scales` (list[float]): list of real factors by which to multiply T's dimensions
     - `sizes` (list[int]): list integers representing the output tensor's dimensions
 - (optional) `roi` (list[float]): 1D tensor given as [start1, ..., startN, end1, ..., endN] (used in one case specified later). Those values are normalized in tensor T's coordinates. 
 
-**Attributs:**
+### Attributs:
 
 - `antialias` (int) (default is `0`): is set to one, use an antialiasing filter when downsampling with `linear` or `cubic` mode (not implemented yet)
 - `axes` (list[int]): specify a subset of axes on which to apply the layer. By default, all the axes are assumed.
@@ -23,14 +23,14 @@ $x_{original}$ is not possible (negative value, or higher than the maximal), thi
 - `nearest_mode` (string) (default is `round_prefer_floor`): rounding mode to use in mode `nearest` (see **Nearest** sub-section)
 
 
-**Outputs:**
+### Outputs:
 - `Y` tensor of size $(N,C_Y,H_Y,W_Y)$
 
 If `scales` is an input, $(N,C_Y,H_Y,W_Y) = (N . scales[0],C_T . scales[1],H_T . scales[2],W_T.scales[3])$
 
 Otherwise, `sizes` must be in the inputs, then $(N,C_Y,H_Y,W_Y) = (sizes[0],sizes[1],sizes[2],sizes[3])$
 
-**Output's values computing:**
+### Output's values computing:
 
 The output is computed element wise:
 
@@ -42,7 +42,7 @@ With $t()$ a coordinate transformation function.
 
 The layer focusing on manipulating the last two dimensions of the input tensor, for the rest of the documentation, the first two are going to be ignored, and the 4D tensors will be assimilated to 2D tensors.
 
-# Coordinate transformation modes
+### Coordinate transformation modes
 
 The $x$ axis (the dimension just after the channels) is used for descriptions. Let be :
 
