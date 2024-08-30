@@ -2,21 +2,21 @@ Reduce layers apply the same operation to the tensor elements along one or more 
 
 # How the layer works 
 
-### Inputs:
+### Inputs
 - `T` tensor of size $(N,C_T,H_T,W_T)$
 
-### Attributs:
+### Attributs
 
 - (optional) `axes` (list[int]) : the axes along which the operation is to be applied. If not given, the deault is to either to reduce over all the axes if `noop_with_empty_axes` is 0, or to not reduce otherwise.
 - `noop_with_empty_axes` (int) (default is `0`) : Define behavior if `axes` is empty : reduce over all axes is 0, do not reduce if set to 1
 - `keepdims` (int) (default i `1`) : If set to 1, the reduced dimension will be kept (they wil be of size 1)
 
-### Outputs:
+### Outputs
 
 - `Y` tensor of size $(N,C_Y,H_Y,W_Y)$
 
 
-### Output's values computing:
+### Output's values computing
 
 Let be $f()$ the operation to apply to the tensor.
 
