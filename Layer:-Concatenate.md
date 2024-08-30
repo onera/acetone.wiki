@@ -2,16 +2,15 @@ The Transpose layer performs the concatenation of the input tensors alongside a 
 
 # How the layer works
 
-**Inputs:**
+### Inputs
 
 - `T` list of tensor. The tensor $T_i=T[i]$ is of size $(N,C_{T,i},H_{T,i},W_{T,i})$
 
-
-**Attributs:**
+### Attributs
 
 - `axis` (int): indicates the axis along which the concatenation should be performed.
 
-**Outputs:**
+### Outputs
 
 - `Y` tensor of size $(N,C_Y,H_Y,W_Y)$
 
@@ -26,7 +25,7 @@ If $axis=2$, $H_Y = \sum_{i} H_{T,i}$ and $\forall i,\ C_Y = C_{T,i}\ \ W_Y=W_{T
 If $axis=3$, $W_Y = \sum_{i} W_{T,i}$ and $\forall i,\ H_Y = H_{T,i}\ \ C_Y=C_{T,i}$
 
 
-**Output's values computing:**
+### Output's values computing
 
 Let's assume that `axis` is 1.
 
