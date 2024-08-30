@@ -2,20 +2,20 @@ The Transpose layer performs the transposition of the input tensor according to 
 
 # How the layer works
 
-**Inputs:**
+### Inputs
 
 - `T` tensor of size $(N,C_T,H_T,W_T)$
 
 
-**Attributs:**
+### Attributs
 
 - `perm` (list[int]): indicate how to permute the dimension. Its length must be equal to the rank of `T` (4).
 
-**Outputs:**
+### Outputs
 
 - `Y` tensor of size $(N,C_Y,H_Y,W_Y)$
 
-**Output's values computing:**
+### Output's values computing
 
 - indice $indice_Y=(z_Y,x_Y, y_Y)$ of the output tensor
 - Find the coordinate in the input tensor : $(z_T,x_T,y_T) = (indice_Y[perm[1]],indice_Y[perm[2]],indice_Y[perm[3]])$
